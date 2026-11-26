@@ -4,3 +4,4 @@ __pycache__/
 mujoco_menagerie/
 build/
 log/
+data/*_images.h5

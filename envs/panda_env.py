@@ -12,6 +12,35 @@ class PandaPickEnv:
         self.cube_adr = self.model.joint("cube_joint").qposadr[0]
         self.max_steps, self.n_sub = max_steps, 10
         self.rng = np.random.default_rng()
+        self._renderer = None
+        # remember the nominal look of the scene so visual perturbations can be undone
+        self.cam_id = self.model.camera("front_cam").id
+        self.light_id = self.model.light("top_light").id
+        self.cube_geom = self.model.geom("cube_geom").id
+        self._nominal = dict(cam_pos=self.model.cam_pos[self.cam_id].copy(),
+                             light=self.model.light_diffuse[self.light_id].copy(),
+                             cube_rgba=self.model.geom_rgba[self.cube_geom].copy())
+
+    def render(self, size=224):
+        """RGB image (size x size x 3, uint8) from the fixed front camera. Needs an
+        OpenGL backend: set MUJOCO_GL=egl (headless) or osmesa before importing mujoco."""
+        if self._renderer is None or self._renderer.height != size:
+            self._renderer = mujoco.Renderer(self.model, height=size, width=size)
+        self._renderer.update_scene(self.data, camera=self.cam_id)
+        return self._renderer.render()
+
+    def close(self):
+        """Free the GL context now; letting the interpreter do it at exit makes EGL complain."""
+        if self._renderer is not None:
+            self._renderer.close(); self._renderer = None
+
+    def set_visuals(self, light_scale=1.0, cube_rgba=None, cam_offset=(0, 0, 0)):
+        """Rendering-only perturbations for robustness tests. These change model
+        fields that the physics never reads, so dynamics stay bit-identical."""
+        n = self._nominal
+        self.model.light_diffuse[self.light_id] = n["light"] * light_scale
+        self.model.geom_rgba[self.cube_geom] = n["cube_rgba"] if cube_rgba is None else cube_rgba
+        self.model.cam_pos[self.cam_id] = n["cam_pos"] + np.asarray(cam_offset)
 
     def reset(self, seed=None, cube_xy=None):
         if seed is not None:
