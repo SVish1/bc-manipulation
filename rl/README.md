@@ -27,7 +27,7 @@ Goal: find out whether reinforcement learning can improve on the behavior clonin
 | 3 | Fix for 2 | Next. Options: a BC term in the actor loss (as in TD3+BC), sampling half of each batch from demos (as in RLPD), a longer critic warm-up, a lower actor learning rate. |
 | 4 | SAC from scratch, long run (300k+ steps) | To do. Needs a few hours of CPU time. |
 | 5 | Robustness: SAC vs BC vs expert under `test_wide` | To do. Harness ready. |
-| 6 | Teleoperated demonstrations (keyboard / SpaceMouse in the MuJoCo viewer) | Planned. |
+| 6 | Teleoperated demonstrations | Keyboard teleoperation is in [`teleop/`](../teleop/). Next: record demos and compare BC on teleop data with BC on expert data. |
 
 ## Usage
 

@@ -89,6 +89,7 @@ models/    trained policy checkpoints (bc_clean.pt, bc_noisy.pt)
 videos/    rendered rollouts
 rl/        reinforcement learning extension (work in progress)
 vla/       VLA evaluation harness (work in progress)
+teleop/    keyboard teleoperation for collecting demonstrations
 ```
 
 ## Reproducing
@@ -124,6 +125,7 @@ Imitation learning · robot simulation (MuJoCo) · inverse kinematics and Jacobi
 ## Work in progress
 - [`rl/`](rl/): reinforcement learning (SAC with expert demos) and domain randomization, evaluated on the same 300 held-out seeds
 - [`vla/`](vla/): evaluation harness for vision-language-action models
+- [`teleop/`](teleop/): keyboard teleoperation in the MuJoCo viewer; records demonstrations in the same HDF5 format as the expert, ready for `bc/train.py`
 
 ## Possible next steps
 - DAgger (interactive expert relabeling), to compare against noise injection
