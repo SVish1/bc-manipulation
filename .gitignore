@@ -5,3 +5,7 @@ mujoco_menagerie/
 build/
 log/
 data/*_images.h5
+MUJOCO_LOG.TXT
+.pytest_cache/
+rl/runs/
+models/*.zip
